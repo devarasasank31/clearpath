@@ -1,0 +1,407 @@
+/* DriverApp.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.driver-app {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #f3f4f6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.app-header {
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  color: white;
+  padding: 16px 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.status-indicator {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.status-indicator.connected {
+  color: #10b981;
+}
+
+.status-indicator.disconnected {
+  color: #ef4444;
+}
+
+.status-indicator.connecting {
+  color: #f59e0b;
+}
+
+/* Main Content */
+.app-main {
+  flex: 1;
+  padding: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  overflow-y: auto;
+}
+
+/* Sections */
+section {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+  font-size: 18px;
+  color: #1f2937;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+section h3 {
+  font-size: 16px;
+  color: #374151;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* Alerts Section Header */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.alert-count {
+  background: #ef4444;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Empty Alerts State */
+.empty-alerts {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 10px;
+  color: #1e40af;
+}
+
+.empty-icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.empty-alerts p {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.empty-alerts small {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Alert Card */
+.alert-card {
+  border: 2px solid #fecaca;
+  border-left: 5px solid #dc2626;
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.alert-icon {
+  font-size: 20px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 49%, 100% { opacity: 1; }
+  50%, 99% { opacity: 0.5; }
+}
+
+.alert-distance {
+  background: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.alert-message {
+  color: #7f1d1d;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.alert-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.action-btn.acknowledge {
+  background: #22c55e;
+  color: white;
+}
+
+.action-btn.acknowledge:active {
+  background: #16a34a;
+  transform: scale(0.98);
+}
+
+.action-btn.close {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.action-btn.close:active {
+  background: #d1d5db;
+}
+
+.alert-timestamp {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.clear-all-btn {
+  width: 100%;
+  padding: 10px;
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  color: #374151;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.clear-all-btn:active {
+  background: #e5e7eb;
+}
+
+/* Instructions Section */
+.instruction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.instruction-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #3b82f6;
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.instruction-item p {
+  color: #374151;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+
+.instruction-item p strong {
+  color: #1f2937;
+}
+
+/* Safety Section */
+.safety-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.safety-list li {
+  padding: 12px;
+  background: #f0fdf4;
+  border-left: 3px solid #22c55e;
+  border-radius: 6px;
+  color: #15803d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Driver Info */
+.info-box {
+  background: #f3f4f6;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.info-box p {
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+.info-box strong {
+  color: #1f2937;
+}
+
+/* Floating Badge */
+.floating-badge {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+  animation: floatBounce 0.5s ease;
+  z-index: 50;
+}
+
+@keyframes floatBounce {
+  from {
+    transform: translateX(-50%) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+.badge-icon {
+  font-size: 16px;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.badge-text {
+  font-size: 13px;
+}
+
+/* Responsive */
+@media (min-width: 600px) {
+  .app-main {
+    max-width: 100%;
+  }
+
+  section {
+    padding: 24px;
+  }
+
+  .instruction-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .safety-list {
+    columns: 2;
+  }
+}
+
+/* Safe area for notch devices */
+@supports (padding: max(0px)) {
+  .app-header {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .app-main {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-height: 500px) {
+  .app-main {
+    padding: 12px;
+  }
+
+  section {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  section h2 {
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+}
