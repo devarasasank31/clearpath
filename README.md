@@ -620,11 +620,7 @@ Contributions are welcome! Please follow these steps:
 - Jest for testing
 - Follow REST API conventions
 
----
 
-## 📝 License
-
-This project is licensed under the MIT License - see LICENSE file for details.
 
 ---
 
@@ -634,16 +630,7 @@ This project is licensed under the MIT License - see LICENSE file for details.
 - WebSocket technology by Socket.io
 - Open-source community
 
----
 
-## 📞 Support & Contact
-
-- **Email**: support@clearpath.in
-- **Twitter**: @ClearPathApp
-- **Website**: www.clearpath.in
-- **Issues**: GitHub Issues
-
----
 
 ## 🎬 Demo
 
@@ -655,4 +642,4 @@ This project is licensed under the MIT License - see LICENSE file for details.
 
 **Made with ❤️ to save lives and reduce traffic congestion**
 
-*Last Updated: April 2026*
+*Last Updated: August 2026*
